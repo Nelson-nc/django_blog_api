@@ -1,5 +1,5 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.conf import settings
 
 
 class Post(models.Model):
@@ -7,7 +7,7 @@ class Post(models.Model):
     body = models.TextField("post content")
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
-    author_id = models.ForeignKey(User, on_delete=models.CASCADE, related_name="post")
+    author_id = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="post")
 
     def __str__(self) -> str:
         return self.title
@@ -18,7 +18,7 @@ class Comment(models.Model):
     body = models.TextField("comment content")
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
-    author_id = models.ForeignKey(User, on_delete=models.CASCADE, related_name="comment")
+    author_id = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="comment")
 
     def __str__(self) -> str:
         return f"Comment for(Author: {self.author_id}, Post: {self.post_id})"
