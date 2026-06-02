@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+.venv
+venv
+env
+.env
+0001_initial.*
+0002_initial.*
+*.sqlite3

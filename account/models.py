@@ -13,4 +13,4 @@ class User(AbstractUser):
     objects = CustomUserManager() # type: ignore
 
     def __str__(self) -> str:
-        return self.email
+        return f"Username: {self.username}, Email: {self.email}"
