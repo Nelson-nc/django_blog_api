@@ -57,6 +57,7 @@ def post_update(request, post_pk):
     
     if post.pk != request.user.pk: # type: ignore
         return Response(status=status.HTTP_403_FORBIDDEN)
+    
     serializer = PostSerializer(post, data=request.data)
     if serializer.is_valid():
         serializer.save()
@@ -74,6 +75,7 @@ def post_delete(request, post_pk):
     
     if post.pk != request.user.pk: # type: ignore
         return Response(status=status.HTTP_403_FORBIDDEN)
+    
     post.delete() # type: ignore
     return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -91,6 +93,7 @@ def comment_onpost(request, post_pk):
     
     request.data['post_id'] = post.pk
     request.data['author_id'] = request.user.pk
+
     serializer = CommentSerializer(data=request.data)
     if serializer.is_valid():
         serializer.save()
@@ -109,8 +112,10 @@ def update_comment(request, post_pk, comment_pk):
 
     if comment.author_id.pk != request.user.pk:
         return Response(status=status.HTTP_403_FORBIDDEN)
+    
     request.data['post_id'] = post.pk
     request.data['author_id'] = request.user.pk
+
     serializer = CommentSerializer(comment, data=request.data)
     if serializer.is_valid():
         serializer.save()
